@@ -11,26 +11,16 @@ import {
   MapPin,
   ChevronRight,
   Sparkles,
-  Sun,
-  Moon,
   Cloud,
 } from 'lucide-react';
 import Section from './components/Section';
 import { PERSONAL_INFO, SKILLS, EXPERIENCES, PROJECTS } from './constants';
+import savinProfileImg from './image/savin1.png';
 
 const App: React.FC = () => {
-  const profileImage = `${import.meta.env.BASE_URL}profile-2026.png`;
-  const profileFallbackImage = `${import.meta.env.BASE_URL}profile.jpg`;
+  const profileImage = savinProfileImg;
+  const profileFallbackImage = `${import.meta.env.BASE_URL}savin1.png`;
 
-
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('theme');
-      if (saved === 'light' || saved === 'dark') return saved;
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    return 'dark';
-  });
   const [enableDynamicBackground, setEnableDynamicBackground] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
@@ -40,6 +30,10 @@ const App: React.FC = () => {
   const springConfig = { damping: 25, stiffness: 150 };
   const cursorsX = useSpring(mouseX, springConfig);
   const cursorsY = useSpring(mouseY, springConfig);
+
+  useEffect(() => {
+    window.document.documentElement.classList.add('dark');
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -71,30 +65,14 @@ const App: React.FC = () => {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, [enableDynamicBackground, mouseX, mouseY]);
 
-  useEffect(() => {
-    const root = window.document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    localStorage.setItem('theme', theme);
-  }, [theme]);
-
-
-
-  const toggleTheme = () => {
-    setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
-  };
-
   return (
     <>
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}${theme === 'dark' ? 'bg-dark.png' : 'bg-light.jpg'})` }} />
-        <div className={`absolute inset-0 transition-colors duration-500 ${theme === 'dark' ? 'bg-black/15' : 'bg-white/5'}`} />
-        <div className={`liquid-blob liquid-blob-1 w-72 h-72 top-[5%] left-[2%] ${theme === 'dark' ? 'bg-blue-500/30' : 'bg-blue-400/25'}`}></div>
-        <div className={`liquid-blob liquid-blob-2 w-80 h-80 bottom-[10%] right-[2%] ${theme === 'dark' ? 'bg-emerald-500/25' : 'bg-emerald-400/20'}`}></div>
-        <div className={`liquid-blob liquid-blob-3 w-64 h-64 top-[45%] left-[45%] ${theme === 'dark' ? 'bg-violet-500/20' : 'bg-violet-400/20'}`}></div>
+        <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}bg-dark.png)` }} />
+        <div className="absolute inset-0 transition-colors duration-500 bg-black/15" />
+        <div className="liquid-blob liquid-blob-1 w-72 h-72 top-[5%] left-[2%] bg-blue-500/30"></div>
+        <div className="liquid-blob liquid-blob-2 w-80 h-80 bottom-[10%] right-[2%] bg-emerald-500/25"></div>
+        <div className="liquid-blob liquid-blob-3 w-64 h-64 top-[45%] left-[45%] bg-violet-500/20"></div>
         {enableDynamicBackground && (
           <>
             <motion.div
@@ -104,7 +82,7 @@ const App: React.FC = () => {
                 translateX: '-50%',
                 translateY: '-50%',
               }}
-              className={`absolute w-[600px] h-[600px] rounded-full blur-[120px] ${theme === 'dark' ? 'bg-blue-500/10' : 'bg-indigo-500/10'}`}
+              className="absolute w-[600px] h-[600px] rounded-full blur-[120px] bg-blue-500/10"
             />
             <motion.div
               animate={{
@@ -118,7 +96,7 @@ const App: React.FC = () => {
                 translateY: '-30%',
               }}
               transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-              className={`absolute top-1/4 -left-1/4 w-[800px] h-[800px] rounded-full blur-[160px] ${theme === 'dark' ? 'bg-blue-600/10' : 'bg-indigo-600/10'}`}
+              className="absolute top-1/4 -left-1/4 w-[800px] h-[800px] rounded-full blur-[160px] bg-blue-600/10"
             />
             <motion.div
               animate={{
@@ -132,7 +110,7 @@ const App: React.FC = () => {
                 translateY: '30%',
               }}
               transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
-              className={`absolute bottom-1/4 -right-1/4 w-[700px] h-[700px] rounded-full blur-[160px] ${theme === 'dark' ? 'bg-emerald-600/10' : 'bg-emerald-600/10'}`}
+              className="absolute bottom-1/4 -right-1/4 w-[700px] h-[700px] rounded-full blur-[160px] bg-emerald-600/10"
             />
           </>
         )}
@@ -151,14 +129,6 @@ const App: React.FC = () => {
             <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-500 transition-all group-hover:w-full"></span>
           </a>
         ))}
-        <div className="w-[1px] h-3 sm:h-4 bg-content-faint/30 mx-1 sm:mx-2"></div>
-        <button
-          onClick={toggleTheme}
-          className="p-1.5 sm:p-2 glass rounded-full hover:text-blue-500 transition-all flex items-center justify-center flex-shrink-0"
-          aria-label="Toggle Theme"
-        >
-          {theme === 'dark' ? <Sun size={12} className="sm:w-[14px] sm:h-[14px]" /> : <Moon size={12} className="sm:w-[14px] sm:h-[14px]" />}
-        </button>
       </nav>
 
       <header id="about" className="relative min-h-[82vh] w-[90%] max-w-[1400px] mx-auto flex flex-col justify-center pt-8 sm:pt-12">
@@ -172,7 +142,7 @@ const App: React.FC = () => {
               </div>
               <h1 className="text-4xl xs:text-5xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[0.88] tracking-tighter text-content">
                 SAVINKUMAR <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-emerald-500 to-indigo-600">ENGINEER.</span>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-emerald-500 to-indigo-600">AI DEVELOPER.</span>
               </h1>
             </motion.div>
 
@@ -192,17 +162,17 @@ const App: React.FC = () => {
                 className="paper-panel rounded-[28px] p-4 sm:p-5 max-w-xl"
               >
                 <div className="grid gap-3 sm:grid-cols-3">
-                  <div className="rounded-2xl bg-white/70 dark:bg-slate-900/50 border border-white/60 dark:border-white/10 p-4">
-                    <p className="text-[10px] uppercase tracking-[0.28em] themed-faint font-black">Focus</p>
-                    <p className="mt-2 text-sm font-bold text-content">LLM fine-tuning & alignment</p>
+                  <div className="rounded-2xl bg-white/90 dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/10 p-4 shadow-sm">
+                    <p className="text-[10px] uppercase tracking-[0.28em] text-blue-600 dark:text-blue-400 font-black">Focus</p>
+                    <p className="mt-2 text-sm font-bold text-slate-900 dark:text-slate-100">LLM fine-tuning & alignment</p>
                   </div>
-                  <div className="rounded-2xl bg-white/70 dark:bg-slate-900/50 border border-white/60 dark:border-white/10 p-4">
-                    <p className="text-[10px] uppercase tracking-[0.28em] themed-faint font-black">Stack</p>
-                    <p className="mt-2 text-sm font-bold text-content">PyTorch, LoRA, Transformers</p>
+                  <div className="rounded-2xl bg-white/90 dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/10 p-4 shadow-sm">
+                    <p className="text-[10px] uppercase tracking-[0.28em] text-blue-600 dark:text-blue-400 font-black">Stack</p>
+                    <p className="mt-2 text-sm font-bold text-slate-900 dark:text-slate-100">PyTorch, LoRA, Transformers</p>
                   </div>
-                  <div className="rounded-2xl bg-white/70 dark:bg-slate-900/50 border border-white/60 dark:border-white/10 p-4">
-                    <p className="text-[10px] uppercase tracking-[0.28em] themed-faint font-black">Domain</p>
-                    <p className="mt-2 text-sm font-bold text-content">Multimodal & LMM research</p>
+                  <div className="rounded-2xl bg-white/90 dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/10 p-4 shadow-sm">
+                    <p className="text-[10px] uppercase tracking-[0.28em] text-blue-600 dark:text-blue-400 font-black">Domain</p>
+                    <p className="mt-2 text-sm font-bold text-slate-900 dark:text-slate-100">Multimodal & LMM research</p>
                   </div>
                 </div>
               </motion.div>
@@ -242,27 +212,21 @@ const App: React.FC = () => {
             transition={{ duration: 0.8, ease: 'easeOut' }}
             className="relative w-full max-w-sm mx-auto lg:mx-0"
           >
-            <div className={`absolute inset-0 rounded-full blur-[100px] ${theme === 'dark' ? 'bg-blue-500/20' : 'bg-blue-500/15'}`}></div>
+            <div className="absolute inset-0 rounded-full blur-[100px] bg-blue-500/20"></div>
             <div className="relative z-10 p-3 paper-panel animated-border rounded-[56px] group">
-              <div className="absolute top-5 left-5 z-20 glass-badge rounded-2xl px-4 py-3">
-                <p className="text-[9px] uppercase tracking-[0.3em] themed-faint font-black">Current Mode</p>
-                <p className="mt-1 text-sm font-bold text-content">Fine‑tuning LMMs</p>
-              </div>
               <img
                 src={profileImage}
                 alt="Savinkumar N"
-                className={`w-full aspect-[2/3] object-cover rounded-[40px] transition-all duration-700 ${theme === 'dark' ? 'scale-100 lg:scale-105 group-hover:scale-100 grayscale group-hover:grayscale-0' : 'scale-100'}`}
+                className="w-full aspect-[2/3] object-cover rounded-[40px] transition-all duration-700 scale-100 lg:scale-105 group-hover:scale-100 grayscale group-hover:grayscale-0"
                 onError={e => {
                   e.currentTarget.onerror = null;
                   e.currentTarget.src = profileFallbackImage;
                 }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent opacity-60"></div>
-              <div className="absolute bottom-6 left-6 right-6">
-                <div className="p-5 paper-panel rounded-3xl backdrop-blur-md">
-                  <p className="text-[10px] font-black text-blue-500 uppercase tracking-widest mb-2">Identity Verified</p>
-                  <p className="font-bold text-content">Savinkumar N</p>
-                  <p className="text-xs text-content-faint">AI Developer at SpotCheck</p>
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-80 rounded-[40px]"></div>
+              <div className="absolute bottom-6 left-6 right-6 z-20 text-center">
+                <div className="py-3 px-5 paper-panel rounded-3xl backdrop-blur-md border border-white/20 dark:border-white/10 shadow-xl bg-white/80 dark:bg-slate-900/80">
+                  <p className="font-black text-base sm:text-lg text-slate-900 dark:text-white tracking-wide">SavinKumar N</p>
                 </div>
               </div>
             </div>
@@ -323,7 +287,7 @@ const App: React.FC = () => {
               </div>
               <div className="flex flex-wrap gap-2 sm:gap-3">
                 {skill.items.map((item, sidx) => (
-                  <span key={sidx} className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-[9px] sm:text-xs font-bold border transition-all hover:!bg-blue-600 hover:!text-white hover:!border-blue-600 bg-blue-500/10 dark:bg-white/5 text-content-muted border-blue-500/15 dark:border-white/5">
+                  <span key={sidx} className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-[9px] sm:text-xs font-bold border transition-all hover:!bg-blue-600 hover:!text-white hover:!border-blue-600 bg-blue-50/90 dark:bg-white/5 text-slate-800 dark:text-slate-200 border-blue-200/80 dark:border-white/10 shadow-xs">
                     {item}
                   </span>
                 ))}
@@ -352,7 +316,7 @@ const App: React.FC = () => {
                   {exp.period}
                 </span>
                 <h3 className="text-2xl sm:text-3xl md:text-4xl font-black mt-4 md:mt-6 mb-1 md:mb-2 text-content">{exp.role}</h3>
-                <p className="text-base sm:text-lg md:text-xl font-bold text-content-faint tracking-tight">{exp.company}</p>
+                <p className="text-base sm:text-lg md:text-xl font-extrabold text-blue-600 dark:text-blue-400 tracking-tight">{exp.company}</p>
               </motion.div>
 
               <motion.div
@@ -413,11 +377,11 @@ const App: React.FC = () => {
                 </div>
 
                 <div className="pt-4 sm:pt-8">
-                  <div className="relative p-6 sm:p-8 rounded-[32px] md:rounded-[40px] border group-hover:border-blue-500 transition-all duration-700 bg-blue-500/10 dark:bg-white/5 border-blue-500/15 dark:border-white/5 overflow-hidden">
+                  <div className="relative p-6 sm:p-8 rounded-[32px] md:rounded-[40px] border group-hover:border-blue-500 transition-all duration-700 bg-blue-50/90 dark:bg-white/5 border-blue-200/80 dark:border-white/10 overflow-hidden">
                     <div className="absolute inset-0 bg-blue-600 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></div>
                     <div className="relative z-10 transition-colors duration-300">
-                      <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] sm:tracking-[0.3em] mb-2 sm:mb-3 group-hover:text-white/80 text-content-faint transition-colors duration-300">Success Metric</p>
-                      <p className="text-base sm:text-lg md:text-xl font-black leading-tight group-hover:text-lg sm:group-hover:text-xl md:group-hover:text-2xl group-hover:text-white transition-all text-content">{project.impact}</p>
+                      <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] sm:tracking-[0.3em] mb-2 sm:mb-3 text-blue-600 dark:text-blue-400 group-hover:text-white/80 transition-colors duration-300">Success Metric</p>
+                      <p className="text-base sm:text-lg md:text-xl font-black leading-tight group-hover:text-lg sm:group-hover:text-xl md:group-hover:text-2xl group-hover:text-white transition-all text-slate-900 dark:text-slate-100">{project.impact}</p>
                     </div>
                   </div>
                 </div>

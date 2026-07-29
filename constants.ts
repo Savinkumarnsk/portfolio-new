@@ -8,7 +8,7 @@ export const PERSONAL_INFO = {
   phone: "+91 9597934436",
   linkedin: "savinkumarn",
   github: "savinkumarnsk",
-  location: "Coimbatore, India",
+  location: "Bangalore, India",
   summary: "AI/ML Engineer with 1+ year of production experience building LLM-powered automation systems and healthcare AI platforms. Specialized in GenAI applications, RAG architectures, LLM fine-tuning, and MLOps. Proven track record of deploying scalable AI solutions processing 100K+ transactions with 80% latency reduction. Seeking senior AI/ML/GenAI engineering roles to architect next-generation intelligent systems."
 };
 
@@ -16,7 +16,7 @@ export const EXPERIENCES: Experience[] = [
   {
     role: "AI Developer",
     company: "Spotcheck Global",
-    location: "Coimbatore, India",
+    location: "Bangalore, India",
     period: "August 2025 – Present",
     points: [
       "Architected production-grade healthcare AI platform processing 100,000+ daily transactions with 80% latency reduction using FastAPI microservices, Playwright-based RPA, and intelligent workflow orchestration",
@@ -33,7 +33,7 @@ export const EXPERIENCES: Experience[] = [
   {
     role: "Database Engineer Intern",
     company: "Spotcheck Global",
-    location: "Coimbatore, India",
+    location: "Bangalore, India",
     period: "April 2025 – August 2025",
     points: [
       "Optimized complex database schemas and queries (MySQL, MongoDB) supporting high-volume AI workflows, reducing query execution time by 60% through indexing strategies and query rewriting",

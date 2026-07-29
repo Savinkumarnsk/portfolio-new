@@ -1,36 +1,22 @@
 
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Savinkumar N | AI & Automation Engineer</title>
+    <title>Savinkumar N | AI Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            color-scheme: light dark;
-            --bg-color: #f6efe5;
-            --text-color: #1f2937;
-            --scroll-track: #f3e8da;
-            --scroll-thumb: #cbd5e1;
-            --accent-blue: #3b82f6;
-            --accent-emerald: #10b981;
-        }
-        html.dark {
+            color-scheme: dark;
             --bg-color: #030712;
             --text-color: #f8fafc;
             --scroll-track: #020617;
             --scroll-thumb: #1f2937;
-        }
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg-color: #030712;
-                --text-color: #f8fafc;
-                --scroll-track: #020617;
-                --scroll-thumb: #1f2937;
-            }
+            --accent-blue: #3b82f6;
+            --accent-emerald: #10b981;
         }
         body {
             font-family: 'Inter', sans-serif;
@@ -47,11 +33,7 @@
                 linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
             background-size: 50px 50px;
         }
-        .glass {
-            background: rgba(15, 23, 42, 0.4);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
+
         .text-glow {
             text-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
         }
@@ -84,26 +66,9 @@
         }
     </style>
 <script>
-    (() => {
-        const root = document.documentElement;
-        const savedTheme = localStorage.getItem('theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-            root.classList.add('dark');
-        } else {
-            root.classList.remove('dark');
-        }
-    })();
+    document.documentElement.classList.add('dark');
 </script>
-<script type="importmap">
-{
-  "imports": {
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-    "react/": "https://esm.sh/react@^19.2.4/",
-    "react": "https://esm.sh/react@^19.2.4",
-  }
-}
-</script>
+
 <link rel="stylesheet" href="/index.css">
 </head>
 <body class="mesh-grid">
