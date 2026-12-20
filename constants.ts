@@ -1,108 +1,242 @@
-
-import { Project, Experience, SkillCategory } from './types';
+import { Project, Experience, SkillCategory, Education } from './types';
 
 export const PERSONAL_INFO = {
-  name: "Savinkumar N",
-  title: "AI Developer at SpotCheck",
+  name: "Savin Kumar N",
+  title: "AI Developer / GenAI & LLM Developer",
+  company: "Spotcheck Global",
   email: "savinkumarnsk10@gmail.com",
-  phone: "+91 9597934436",
+  phone: "+91-9597-934436",
   linkedin: "savinkumarn",
   github: "savinkumarnsk",
-  location: "Bangalore, India",
-  summary: "AI/ML Engineer with 1+ year of production experience building LLM-powered automation systems and healthcare AI platforms. Specialized in GenAI applications, RAG architectures, LLM fine-tuning, and MLOps. Proven track record of deploying scalable AI solutions processing 100K+ transactions with 80% latency reduction. Seeking senior AI/ML/GenAI engineering roles to architect next-generation intelligent systems."
+  location: "Coimbatore, India",
+  summary:
+    "AI Developer specializing in Generative AI, RAG, Graph RAG, and Agentic AI, with hands-on experience building production healthcare and insurance automation. Experienced in medical RAG systems, AI agents, parallel OCR document processing, PII anonymization, workflow automation, and high-performance backend engineering."
 };
+
+export const HERO_METRICS = [
+  { label: "SQL → Postgres Migration", value: "5–6h → 30–40s", detail: "AsyncIO parallel workers", color: "emerald" },
+  { label: "Payer Portals Automated", value: "50+ Portals", detail: "Playwright & HTTPX", color: "cyan" },
+  { label: "Monthly Billing Volume", value: "1 Lakh+ / mo", detail: "n8n + 2-yr history check", color: "blue" },
+  { label: "Career Velocity", value: "4 Months", detail: "Intern → AI Developer", color: "violet" }
+] as const;
 
 export const EXPERIENCES: Experience[] = [
   {
-    role: "AI Developer",
+    role: "AI Developer / GenAI & LLM Developer",
     company: "Spotcheck Global",
-    location: "Bangalore, India",
-    period: "August 2025 – Present",
+    location: "Coimbatore, India",
+    period: "Apr 2025 – Present",
+    highlight: "Promoted from Intern to AI Developer within 4 months",
     points: [
-      "Architected production-grade healthcare AI platform processing 100,000+ daily transactions with 80% latency reduction using FastAPI microservices, Playwright-based RPA, and intelligent workflow orchestration",
-      "Engineered end-to-end Document Intelligence pipeline combining OCR (Docling, PaddleOCR) with LLM-based extraction, achieving 70% reduction in manual data entry and 95% accuracy for medical document processing",
-      "Built multi-agent AI orchestration systems using LangGraph, AutoGen, and CrewAI — designing agentic workflows with tool use, memory, and reflection loops for automated healthcare decision pipelines",
-      "Developed RAG architectures for medical records intelligence — implemented hybrid search (dense + sparse retrieval) with Pinecone, ChromaDB, and custom retrieval chains for sub-5-second latency",
-      "Fine-tuned LLMs (Llama 3.1 8B, Mistral 7B) using LoRA/QLoRA with Hugging Face PEFT and TRL on 50K+ medical datasets — achieving 3x faster training and 40% memory reduction on consumer-grade GPUs",
-      "Engineered prompt engineering frameworks using few-shot, Chain-of-Thought, and ReAct patterns — improving generation quality metrics (ROUGE, BLEU) across medical entity extraction and report generation tasks",
-      "Optimized distributed billing workflow system handling 100K+ records, improving throughput by 90% (6-7 hours to 30-40 minutes) through async processing, database query optimization, and parallel execution strategies",
-      "Developed RESTful APIs and async task pipelines for real-time healthcare data transformation, integrating MySQL and MongoDB with advanced caching and connection pooling for high-concurrency scenarios",
-      "Implemented production monitoring, logging, and error handling systems ensuring 99.9% uptime for mission-critical healthcare automation workflows"
-    ]
-  },
-  {
-    role: "Database Engineer Intern",
-    company: "Spotcheck Global",
-    location: "Bangalore, India",
-    period: "April 2025 – August 2025",
-    points: [
-      "Optimized complex database schemas and queries (MySQL, MongoDB) supporting high-volume AI workflows, reducing query execution time by 60% through indexing strategies and query rewriting",
-      "Built robust data validation and ETL pipelines processing healthcare records with 99.5% accuracy, enabling downstream ML model training and automation systems",
-      "Designed data normalization frameworks and implemented database backup/recovery procedures for HIPAA-compliant healthcare data infrastructure",
-      "Promoted to Backend Engineer after 4 months based on exceptional performance and technical leadership"
+      "Built a medical intelligence system with two RAG architectures: vector RAG on PostgreSQL pgvector and Graph RAG on LightRAG + Neo4j, for grounded medical question answering on the Axora.ai platform.",
+      "Built an AI agent that ingests varied JSON and HTML responses from external APIs, analyzes their structure, and extracts the required fields into one standardized static JSON schema.",
+      "Developed a parallel OCR pipeline with Tesseract and Python libraries to process medical documents at scale, feeding clean text into LLM and RAG systems.",
+      "Built a standalone PII anonymization system using Microsoft Presidio that masks patient data before any AI step, including scraped data, so sensitive information never reaches an LLM.",
+      "Automated 50+ payer portals with Playwright and HTTPX for insurance verification, using async processing, queues, and circuit-breaker patterns.",
+      "Built an n8n insurance billing agent that processes 1 lakh+ patient records per month from CSV, using CPT codes, descriptions, and departments to generate outpatient bills for UAE hospitals, and checks 2 years of history to classify first visits and follow-ups.",
+      "Cut a SQL-to-PostgreSQL data migration from 5–6 hours to 30–40 seconds by redesigning the multi-join process into parallel AsyncIO workers.",
+      "Designed an AI-powered error-handling flow in n8n: failures route to an agent that identifies what failed, where, and why, then emails the responsible developers across production and development.",
+      "Promoted from Intern to AI Developer within 4 months for contributions to production AI systems."
     ]
   }
 ];
 
 export const PROJECTS: Project[] = [
   {
-    title: "Production LLM Fine-Tuning & Medical NLP System",
-    tech: ["Python", "LangChain", "Unsloth", "LoRA", "QLoRA"],
+    title: "Data Migration Optimization (SQL to PostgreSQL)",
+    category: "Automation & Data",
+    tech: ["Python", "AsyncIO", "PostgreSQL", "SQL", "Data Migration"],
     description: [
-      "Fine-tuned Llama 3.1 8B and Mistral 7B models on 50K+ custom medical datasets using Unsloth",
-      "Implemented LoRA/QLoRA techniques for parameter-efficient fine-tuning on consumer-grade GPUs",
-      "Built end-to-end ML pipeline including data preprocessing, tokenization, training, and model evaluation"
+      "Optimized a SQL to PostgreSQL migration involving multiple complex joins that previously took 5 to 6 hours per database.",
+      "Redesigned the migration pipeline with AsyncIO parallel processing for concurrent execution."
     ],
-    impact: "Achieved 3x faster training, 40% memory reduction, and maintained 92% accuracy on medical entity extraction tasks."
+    impact: "Cut migration time from 5–6 hours to 30–40 seconds per database, completing large multi-year migrations in under a minute."
   },
   {
-    title: "Intelligent Healthcare RPA & Insurance Verification Platform",
-    tech: ["Python", "Playwright", "FastAPI", "HTTPX"],
+    title: "Medical Intelligence System using RAG (pgvector)",
+    category: "RAG & AI",
+    tech: ["Python", "FastAPI", "PostgreSQL", "pgvector", "LangChain", "Embeddings", "RAG"],
     description: [
-      "Engineered production-scale RPA system automating insurance eligibility verification across 15+ payer portals",
-      "Implemented AJAX-level browser automation eliminating redundant authentication flows",
-      "Designed RESTful API layer with async task queuing, retry logic, and circuit breakers"
+      "Built a medical question answering system using retrieval-augmented generation on PostgreSQL pgvector.",
+      "Implemented vector embeddings and semantic search to retrieve relevant medical context on the Axora.ai platform."
     ],
-    impact: "Reduced verification time from 5 minutes to 30 seconds per transaction, handling 1000+ concurrent requests."
+    impact: "Delivers grounded, context-aware answers from medical data using semantic search."
   },
   {
-    title: "RAG-Based Medical Records Intelligence Agent",
-    tech: ["Python", "LangChain", "RAG", "Vector DBs", "FastAPI"],
+    title: "Medical Knowledge Base using Graph RAG (LightRAG)",
+    category: "RAG & AI",
+    tech: ["Python", "LightRAG", "Neo4j", "Graph RAG", "Knowledge Graphs", "LLMs"],
     description: [
-      "Architected Retrieval-Augmented Generation (RAG) system converting complex HTML medical records to structured JSON",
-      "Implemented hybrid search combining dense embeddings (OpenAI Ada-002) and sparse retrieval (BM25) across Pinecone",
-      "Optimized prompt engineering and context window management for GPT-4 and Claude"
+      "Built a second RAG system using LightRAG and Neo4j for structured medical knowledge retrieval.",
+      "Combined knowledge-graph relationships with semantic search across connected medical information."
     ],
-    impact: "Reduced hallucinations by 75% and achieved sub-5-second latency with 94% accuracy."
+    impact: "Improved answer quality on connected medical information by combining graph relationships with vector search."
   },
   {
-    title: "Advanced OCR & Document Intelligence Pipeline",
-    tech: ["Python", "Docling", "PaddleOCR", "OpenCV", "PyTorch"],
+    title: "Insurance Billing Automation Agent",
+    category: "Automation & Data",
+    tech: ["n8n", "Python", "FastAPI", "CSV Processing", "Workflow Automation"],
     description: [
-      "Built multi-stage OCR pipeline processing 10K+ medical documents daily",
-      "Implemented computer vision preprocessing (adaptive thresholding, deskewing, noise reduction)",
-      "Developed post-processing NLP layer using regex patterns and medical ontologies"
+      "Built an n8n automation that processes 1 lakh+ patient records per month from CSV files.",
+      "Uses CPT code, description, and department to generate outpatient bills for UAE hospitals while checking the previous 2 years of data to identify first visits and follow-ups."
     ],
-    impact: "Extracted structured CPT/ICD codes with 96% precision and achieved 10x throughput improvement."
+    impact: "Automated outpatient billing for 1 lakh+ monthly patient records with 2-year historical first-visit and follow-up detection."
   },
   {
-    title: "Healthcare Data Normalization & ETL Engine",
-    tech: ["Python", "SQL", "Pandas", "n8n", "FastAPI"],
+    title: "Payer Portal Scraping and Automation",
+    category: "Automation & Data",
+    tech: ["Python", "Playwright", "HTTPX", "AsyncIO", "Web Scraping", "Automation"],
     description: [
-      "Engineered rule-based transformation engine normalizing CPT/ICD medical coding data",
-      "Built distributed ETL workflows with n8n orchestration including data quality checks",
-      "Designed database schema optimizations and materialized views"
+      "Automated data collection and insurance verification across 50+ payer portals using Playwright and HTTPX.",
+      "Implemented async processing, queues, and circuit-breaker patterns for speed and reliability."
     ],
-    impact: "Reduced billing reconciliation errors by 60% and report generation time from 2 hours to 5 minutes."
+    impact: "Streamlined insurance verification across 50+ payer portals with high speed and fault-tolerant reliability."
+  },
+  {
+    title: "Patient Data Anonymization System",
+    category: "Automation & Data",
+    tech: ["Python", "Presidio", "PII Detection", "Data Privacy", "LLM Security"],
+    description: [
+      "Built a standalone anonymizer using Microsoft Presidio to detect and mask sensitive patient data.",
+      "Sanitizes all inputs—including scraped data—before they reach any LLM or AI workflow."
+    ],
+    impact: "Ensures private patient information is never exposed to LLMs or downstream AI workflows."
+  },
+  {
+    title: "Parallel OCR Document Processing",
+    category: "RAG & AI",
+    tech: ["Python", "Tesseract", "OCR", "Parallel Processing", "Document Processing"],
+    description: [
+      "Built an OCR system with parallel processing using Tesseract to convert medical documents into clean text.",
+      "Produces clean text output ready to serve as input for LLM and RAG pipelines."
+    ],
+    impact: "Accelerated medical document conversion into clean, structured text for LLM and RAG pipelines."
+  },
+  {
+    title: "AI Agent for JSON/HTML Data Standardization",
+    category: "AI Agents",
+    tech: ["Python", "LLMs", "AI Agents", "Prompt Engineering", "JSON", "HTML Parsing"],
+    description: [
+      "Built an AI agent that ingests JSON and HTML responses in varying formats from external APIs.",
+      "Analyzes response structure and extracts required fields into one standard static JSON output."
+    ],
+    impact: "Standardized inconsistent external API responses into a single predictable static JSON format."
+  },
+  {
+    title: "AI-Powered Error Handling for n8n Workflows",
+    category: "AI Agents",
+    tech: ["n8n", "AI Agents", "LLMs", "Error Handling", "Monitoring", "Automation"],
+    description: [
+      "Built an error flow that sends any failure in an n8n workflow directly to an AI agent.",
+      "Diagnoses what failed, where, and why, then emails the responsible developers in both production and development."
+    ],
+    impact: "Delivers proactive root-cause failure alerts to developers in production and development before anyone else notices."
   }
 ];
 
 export const SKILLS: SkillCategory[] = [
-  { category: "AI/ML & GenAI", items: ["LLM Fine-Tuning", "RAG", "LangChain & LlamaIndex", "Hugging Face", "Vector DBs (Pinecone, ChromaDB)"] },
-  { category: "Deep Learning & CV", items: ["PyTorch", "TensorFlow", "OpenCV", "OCR (Docling, PaddleOCR)", "YOLO"] },
-  { category: "Backend & APIs", items: ["Python", "FastAPI", "Flask", "RESTful APIs", "Microservices", "HTTPX"] },
-  { category: "Automation & RPA", items: ["Playwright", "Selenium", "n8n", "Browser Automation", "AJAX Scraping"] },
-  { category: "Databases", items: ["MySQL", "MongoDB", "PostgreSQL", "Redis", "SQL Optimization"] },
-  { category: "DevOps & Cloud", items: ["AWS", "Docker", "GitHub Actions", "CI/CD", "Linux"] }
+  {
+    category: "Generative AI & Agentic AI",
+    items: [
+      "LLMs",
+      "AI Agents",
+      "Multi-Agent Systems",
+      "Agent Orchestration",
+      "Prompt Engineering",
+      "RAG",
+      "Graph RAG",
+      "Function Calling",
+      "Tool Integration",
+      "LLM Evaluation",
+      "Local/On-Premise LLMs"
+    ]
+  },
+  {
+    category: "AI Frameworks",
+    items: [
+      "LangChain",
+      "LangGraph",
+      "LightRAG",
+      "LlamaIndex",
+      "AutoGen",
+      "CrewAI",
+      "Hugging Face",
+      "OpenAI API",
+      "Claude"
+    ]
+  },
+  {
+    category: "NLP, OCR & Data Privacy",
+    items: [
+      "Tesseract",
+      "Parallel OCR",
+      "Document Intelligence",
+      "Presidio (PII Anonymization)",
+      "NLP",
+      "Embeddings",
+      "Knowledge Graphs",
+      "PyTorch",
+      "Scikit-learn"
+    ]
+  },
+  {
+    category: "Databases & Retrieval",
+    items: [
+      "PostgreSQL",
+      "pgvector",
+      "Neo4j",
+      "Pinecone",
+      "ChromaDB",
+      "Weaviate",
+      "MySQL",
+      "MongoDB",
+      "Redis",
+      "Semantic Search"
+    ]
+  },
+  {
+    category: "Backend, Cloud & MLOps",
+    items: [
+      "FastAPI",
+      "Flask",
+      "REST APIs",
+      "Microservices",
+      "AsyncIO",
+      "HTTPX",
+      "Docker",
+      "CI/CD",
+      "Azure"
+    ]
+  },
+  {
+    category: "Automation & Programming",
+    items: [
+      "Python",
+      "SQL",
+      "C++",
+      "JavaScript",
+      "Bash",
+      "n8n",
+      "Playwright",
+      "BeautifulSoup",
+      "Scrapy",
+      "Web Scraping"
+    ]
+  }
 ];
 
+export const EDUCATION: Education = {
+  degree: "B.Tech – Artificial Intelligence & Data Science",
+  institution: "Hindusthan Institute of Technology",
+  location: "Coimbatore, India",
+  period: "Jul 2021 – Apr 2025",
+  cgpa: "8.61 / 10",
+  coursework: [
+    "Deep Learning",
+    "Machine Learning",
+    "NLP",
+    "Computer Vision",
+    "Data Structures",
+    "DBMS"
+  ]
+};
